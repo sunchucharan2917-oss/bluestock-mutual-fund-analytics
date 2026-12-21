@@ -1,0 +1,87 @@
+﻿table_name,table_description,column_name,data_type,not_null,primary_key,foreign_key_reference,description
+dim_date,Calendar dimension used for time-based analysis.,date_key,INTEGER,No,Yes,,Integer calendar key in YYYYMMDD format.
+dim_date,Calendar dimension used for time-based analysis.,full_date,TEXT,Yes,No,,Calendar date in YYYY-MM-DD format.
+dim_date,Calendar dimension used for time-based analysis.,year,INTEGER,Yes,No,,Calendar year.
+dim_date,Calendar dimension used for time-based analysis.,quarter,INTEGER,Yes,No,,"Calendar quarter, from 1 to 4."
+dim_date,Calendar dimension used for time-based analysis.,month,INTEGER,Yes,No,,"Calendar month, from 1 to 12."
+dim_date,Calendar dimension used for time-based analysis.,month_name,TEXT,Yes,No,,Name of the calendar month.
+dim_date,Calendar dimension used for time-based analysis.,day,INTEGER,Yes,No,,Day of the calendar month.
+dim_fund,Master details of mutual fund schemes.,fund_key,INTEGER,No,Yes,,Unique internal key identifying a fund.
+dim_fund,Master details of mutual fund schemes.,amfi_code,TEXT,Yes,No,,AMFI identifier of the mutual fund scheme.
+dim_fund,Master details of mutual fund schemes.,fund_house,TEXT,Yes,No,,Asset management company managing the fund.
+dim_fund,Master details of mutual fund schemes.,scheme_name,TEXT,Yes,No,,Name of the mutual fund scheme.
+dim_fund,Master details of mutual fund schemes.,category,TEXT,No,No,,Broad mutual fund category.
+dim_fund,Master details of mutual fund schemes.,sub_category,TEXT,No,No,,Specific scheme sub-category.
+dim_fund,Master details of mutual fund schemes.,plan,TEXT,No,No,,"Investment plan type, such as Direct or Regular."
+dim_fund,Master details of mutual fund schemes.,launch_date,TEXT,No,No,,Date on which the scheme was launched.
+dim_fund,Master details of mutual fund schemes.,benchmark,TEXT,No,No,,Benchmark associated with the scheme.
+dim_fund,Master details of mutual fund schemes.,expense_ratio_pct,REAL,No,No,,Annual expense ratio expressed as a percentage.
+dim_fund,Master details of mutual fund schemes.,exit_load_pct,REAL,No,No,,Exit load percentage applicable to the scheme.
+dim_fund,Master details of mutual fund schemes.,min_sip_amount,INTEGER,No,No,,Minimum investment amount for an SIP in INR.
+dim_fund,Master details of mutual fund schemes.,min_lumpsum_amount,INTEGER,No,No,,Minimum lump-sum investment in INR.
+dim_fund,Master details of mutual fund schemes.,fund_manager,TEXT,No,No,,Name of the scheme fund manager.
+dim_fund,Master details of mutual fund schemes.,risk_category,TEXT,No,No,,Risk classification of the scheme.
+dim_fund,Master details of mutual fund schemes.,sebi_category_code,TEXT,No,No,,SEBI category classification code.
+fact_aum,Assets Under Management by fund house and date.,date_key,INTEGER,Yes,Yes,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_aum,Assets Under Management by fund house and date.,fund_house,TEXT,Yes,Yes,,Asset management company managing the fund.
+fact_aum,Assets Under Management by fund house and date.,aum_lakh_crore,REAL,No,No,,Assets Under Management in lakh crore rupees.
+fact_aum,Assets Under Management by fund house and date.,aum_crore,INTEGER,No,No,,Assets Under Management expressed in crore rupees.
+fact_aum,Assets Under Management by fund house and date.,num_schemes,INTEGER,No,No,,Number of schemes managed by the fund house.
+fact_benchmark_indices,Historical closing values of benchmark indices.,date_key,INTEGER,Yes,Yes,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_benchmark_indices,Historical closing values of benchmark indices.,index_name,TEXT,Yes,Yes,,Name of the benchmark market index.
+fact_benchmark_indices,Historical closing values of benchmark indices.,close_value,REAL,No,No,,Closing value of the benchmark index.
+fact_category_inflows,Monthly net inflows by mutual fund category.,date_key,INTEGER,Yes,Yes,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_category_inflows,Monthly net inflows by mutual fund category.,category,TEXT,Yes,Yes,,Broad mutual fund category.
+fact_category_inflows,Monthly net inflows by mutual fund category.,net_inflow_crore,REAL,No,No,,Net category inflow in crore rupees.
+fact_industry_folio_count,Industry-level mutual fund folio statistics.,date_key,INTEGER,No,Yes,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_industry_folio_count,Industry-level mutual fund folio statistics.,total_folios_crore,REAL,No,No,,Total industry folio count in crore.
+fact_industry_folio_count,Industry-level mutual fund folio statistics.,equity_folios_crore,REAL,No,No,,Equity folio count in crore.
+fact_industry_folio_count,Industry-level mutual fund folio statistics.,debt_folios_crore,REAL,No,No,,Debt folio count in crore.
+fact_industry_folio_count,Industry-level mutual fund folio statistics.,hybrid_folios_crore,REAL,No,No,,Hybrid folio count in crore.
+fact_industry_folio_count,Industry-level mutual fund folio statistics.,others_folios_crore,REAL,No,No,,Other-category folio count in crore.
+fact_nav,Historical Net Asset Value observations.,fund_key,INTEGER,Yes,Yes,dim_fund.fund_key,Unique internal key identifying a fund.
+fact_nav,Historical Net Asset Value observations.,date_key,INTEGER,Yes,Yes,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_nav,Historical Net Asset Value observations.,nav,REAL,Yes,No,,Net Asset Value per unit of a scheme.
+fact_performance,Returns and risk metrics for mutual fund schemes.,fund_key,INTEGER,No,Yes,dim_fund.fund_key,Unique internal key identifying a fund.
+fact_performance,Returns and risk metrics for mutual fund schemes.,return_1yr_pct,REAL,No,No,,One-year scheme return in percentage.
+fact_performance,Returns and risk metrics for mutual fund schemes.,return_3yr_pct,REAL,No,No,,Three-year scheme return in percentage.
+fact_performance,Returns and risk metrics for mutual fund schemes.,return_5yr_pct,REAL,No,No,,Five-year scheme return in percentage.
+fact_performance,Returns and risk metrics for mutual fund schemes.,benchmark_3yr_pct,REAL,No,No,,Three-year benchmark return in percentage.
+fact_performance,Returns and risk metrics for mutual fund schemes.,alpha,REAL,No,No,,Alpha metric supplied in scheme performance data.
+fact_performance,Returns and risk metrics for mutual fund schemes.,beta,REAL,No,No,,Beta metric supplied in scheme performance data.
+fact_performance,Returns and risk metrics for mutual fund schemes.,sharpe_ratio,REAL,No,No,,Risk-adjusted return measured by Sharpe ratio.
+fact_performance,Returns and risk metrics for mutual fund schemes.,sortino_ratio,REAL,No,No,,Downside-risk-adjusted return measured by Sortino ratio.
+fact_performance,Returns and risk metrics for mutual fund schemes.,std_dev_ann_pct,REAL,No,No,,Annualised standard deviation in percentage.
+fact_performance,Returns and risk metrics for mutual fund schemes.,max_drawdown_pct,REAL,No,No,,Maximum drawdown in percentage.
+fact_performance,Returns and risk metrics for mutual fund schemes.,aum_crore,INTEGER,No,No,,Assets Under Management expressed in crore rupees.
+fact_performance,Returns and risk metrics for mutual fund schemes.,expense_ratio_pct,REAL,No,No,,Annual expense ratio expressed as a percentage.
+fact_performance,Returns and risk metrics for mutual fund schemes.,morningstar_rating,INTEGER,No,No,,Morningstar rating supplied in source data.
+fact_performance,Returns and risk metrics for mutual fund schemes.,risk_grade,TEXT,No,No,,Risk grade supplied in scheme performance data.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,fund_key,INTEGER,Yes,Yes,dim_fund.fund_key,Unique internal key identifying a fund.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,date_key,INTEGER,Yes,Yes,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,stock_symbol,TEXT,Yes,Yes,,Stock exchange trading symbol.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,stock_name,TEXT,No,No,,Name of the stock held by the scheme.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,sector,TEXT,No,No,,Sector to which the stock belongs.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,weight_pct,REAL,No,No,,Portfolio allocation weight in percentage.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,market_value_cr,REAL,No,No,,Market value of holding in crore rupees.
+fact_portfolio_holdings,Stocks and allocation weights held by schemes.,current_price_inr,REAL,No,No,,Current stock price in Indian rupees.
+fact_sip_inflows,Monthly Systematic Investment Plan statistics.,date_key,INTEGER,No,Yes,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_sip_inflows,Monthly Systematic Investment Plan statistics.,sip_inflow_crore,INTEGER,No,No,,Monthly SIP inflow in crore rupees.
+fact_sip_inflows,Monthly Systematic Investment Plan statistics.,active_sip_accounts_crore,REAL,No,No,,Active SIP accounts in crore.
+fact_sip_inflows,Monthly Systematic Investment Plan statistics.,new_sip_accounts_lakh,REAL,No,No,,New SIP accounts in lakh.
+fact_sip_inflows,Monthly Systematic Investment Plan statistics.,sip_aum_lakh_crore,REAL,No,No,,SIP Assets Under Management in lakh crore.
+fact_sip_inflows,Monthly Systematic Investment Plan statistics.,yoy_growth_pct,REAL,No,No,,Year-on-year SIP growth percentage.
+fact_transactions,Investor transaction records.,transaction_key,INTEGER,No,Yes,,Unique internal transaction record key.
+fact_transactions,Investor transaction records.,investor_id,TEXT,Yes,No,,Source investor identifier; sensitive field.
+fact_transactions,Investor transaction records.,fund_key,INTEGER,Yes,No,dim_fund.fund_key,Unique internal key identifying a fund.
+fact_transactions,Investor transaction records.,date_key,INTEGER,Yes,No,dim_date.date_key,Integer calendar key in YYYYMMDD format.
+fact_transactions,Investor transaction records.,transaction_type,TEXT,No,No,,Type of investor transaction.
+fact_transactions,Investor transaction records.,amount_inr,INTEGER,Yes,No,,Transaction amount in Indian rupees.
+fact_transactions,Investor transaction records.,state,TEXT,No,No,,State associated with the transaction.
+fact_transactions,Investor transaction records.,city,TEXT,No,No,,City associated with the transaction.
+fact_transactions,Investor transaction records.,city_tier,TEXT,No,No,,Classification of the transaction city.
+fact_transactions,Investor transaction records.,age_group,TEXT,No,No,,Age group classification of the investor.
+fact_transactions,Investor transaction records.,gender,TEXT,No,No,,Gender field supplied in the source data.
+fact_transactions,Investor transaction records.,annual_income_lakh,REAL,No,No,,Annual income in lakh rupees.
+fact_transactions,Investor transaction records.,payment_mode,TEXT,No,No,,Mode used to make the transaction.
+fact_transactions,Investor transaction records.,kyc_status,TEXT,No,No,,Know Your Customer verification status.
