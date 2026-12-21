@@ -12,7 +12,7 @@ from sqlalchemy import create_engine
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SQL_FILE = BASE_DIR / "sql" / "analytics_queries.sql"
+SQL_FILE = BASE_DIR / "sql" / "queries.sql"
 DB_FILE = BASE_DIR / "data" / "db" / "bluestock_mf.db"
 
 OUTPUT_DIR = BASE_DIR / "reports" / "sql_query_results"
