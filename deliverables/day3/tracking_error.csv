@@ -1,0 +1,11 @@
+scheme_name,benchmark,observations,correlation,tracking_error_pct,validation_status
+Axis Midcap Fund - Regular - Growth,NIFTY50,784,-0.053989718167206636,23.883696572733648,PROVISIONAL - benchmark source data requires verification
+Axis Midcap Fund - Regular - Growth,NIFTY100,784,-0.06605319546514847,23.97742291060837,PROVISIONAL - benchmark source data requires verification
+Mirae Asset Large Cap Fund - Regular - Growth,NIFTY50,784,-0.02012994271451805,19.186766489266006,PROVISIONAL - benchmark source data requires verification
+Mirae Asset Large Cap Fund - Regular - Growth,NIFTY100,784,0.017189643667659574,18.797377271500345,PROVISIONAL - benchmark source data requires verification
+ICICI Pru Bluechip Fund - Direct - Growth,NIFTY50,784,0.046565062497471624,18.821141286440056,PROVISIONAL - benchmark source data requires verification
+ICICI Pru Bluechip Fund - Direct - Growth,NIFTY100,784,0.05227838486404846,18.729903509098154,PROVISIONAL - benchmark source data requires verification
+HDFC Mid-Cap Opportunities Fund - Regular - Growth,NIFTY50,784,-0.047079054682291316,22.82217849822835,PROVISIONAL - benchmark source data requires verification
+HDFC Mid-Cap Opportunities Fund - Regular - Growth,NIFTY100,784,-0.01879052225859313,22.49762864379556,PROVISIONAL - benchmark source data requires verification
+ICICI Pru Midcap Fund - Regular - Growth,NIFTY50,784,0.01102443816781259,22.84469172631018,PROVISIONAL - benchmark source data requires verification
+ICICI Pru Midcap Fund - Regular - Growth,NIFTY100,784,-0.03173500821621154,23.266121743560642,PROVISIONAL - benchmark source data requires verification
